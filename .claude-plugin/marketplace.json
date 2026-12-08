@@ -1,0 +1,20 @@
+{
+  "name": "vishnu-skills",
+  "owner": { "name": "Vishnu Menon" },
+  "plugins": [
+    {
+      "name": "paper-to-code-notes",
+      "source": "./",
+      "strict": false,
+      "description": "Turns research papers into implementation notes: symbol table, shape-annotated code for each equation, training details, gaps and a build plan.",
+      "skills": ["./paper-to-code-notes"]
+    },
+    {
+      "name": "dsa-interview-coach",
+      "source": "./",
+      "strict": false,
+      "description": "Company-style DSA problems with hidden tests that actually run your code, stepped hints and full solutions.",
+      "skills": ["./dsa-interview-coach"]
+    }
+  ]
+}
