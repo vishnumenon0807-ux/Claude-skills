@@ -60,9 +60,23 @@ Do this in the workspace before presenting the problem, silently. Work in a fold
 
 Then show the problem. Do not show the hidden tests, the reference or the brute force.
 
+### Code editor
+
+Right after the problem, give the user an inline code editor so they can write their solution in the chat. Where the Visualizer's show_widget tool is available, load its interactive module with read_me first (silently), then draw one HTML widget:
+
+- CodeMirror 5 from cdnjs (`codemirror.min.js`, its CSS, the language mode, and the `matchbrackets` and `closebrackets` addons). Modes: C++ `text/x-c++src`, C `text/x-csrc`, Java `text/x-java` (all from `mode/clike`), Python `python`, JavaScript `javascript`.
+- Line numbers, 4-space indent, Tab indents and Shift+Tab dedents. Style it with the host's CSS variables so it reads in light and dark mode (editor background `--surface-1`, gutter `--surface-0`, text `--text-primary`, syntax colours from the `--text-tint-*` tokens).
+- A starter template in the user's language. In OA format it reads the input exactly as the statement describes and leaves a `// your solution here` line. In interview format it holds the empty function signature.
+- A header line with the file name, language and time limit.
+- Buttons: Submit (also Ctrl+Enter), Reset to the template, Copy, and "Ask for a hint". Submit calls `sendPrompt` with "Here is my solution for <title>:" and the code in a fenced block tagged with the language. The hint button calls `sendPrompt('Can I get a hint for <title>?')`. Mark buttons that call sendPrompt with ↗.
+- Before submitting, check the code: show an inline error and stop if it's empty or still only the template.
+- If CodeMirror fails to load, fall back to a plain monospace textarea with the same buttons.
+
+In one or two sentences under it, tell the user that the editor can't compile or run code (judging happens when they submit), and that it doesn't keep their work if the chat reloads, so they should copy longer attempts. If show_widget isn't available, skip the editor and ask the user to paste their code.
+
 ## 4. Judge the user's code
 
-When the user sends code:
+When the user sends code, whether pasted or submitted from the editor:
 
 1. Save it with the right extension and run `python3 scripts/judge.py run --src <file> --tests tests/ --time <limit>`. For Python, allow up to 3 times the C++ time limit, as most OA platforms do, and say so. In interview format, wrap the user's function in a driver that reads the test input and prints the result; do not change their code.
 2. Report like a judge: verdict (Accepted, Wrong Answer, Time Limit Exceeded, Runtime Error, Compilation Error), tests passed out of total, and maximum time.
